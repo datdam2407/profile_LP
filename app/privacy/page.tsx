@@ -1,6 +1,8 @@
 "use client";
 
+import { useMemo } from "react";
 import { useLanguage } from "@/components/language";
+import { LegalLayout } from "@/components/legal-layout";
 
 type PrivacySubsection = {
   title: string;
@@ -533,25 +535,43 @@ export default function Privacy() {
   const vi = lang === "vi";
   const content = sections[vi ? "vi" : "en"];
 
+  const tocItems = useMemo(
+    () =>
+      content.map((section, idx) => ({
+        id: `privacy-${idx + 1}`,
+        label: section.title,
+      })),
+    [content]
+  );
+
   return (
-    <main className="shell inner-page legal-page">
-      <div className="eyebrow">LEGAL / PHÁP LÝ</div>
-      <h1>
-        {vi ? (
+    <LegalLayout
+      eyebrow="LEGAL / PHÁP LÝ"
+      title={
+        vi ? (
           <>
-            Chính sách <span>quyền riêng tư.</span>
+            Chính sách <em>quyền riêng tư.</em>
           </>
         ) : (
           <>
-            Privacy <span>policy.</span>
+            Privacy <em>policy.</em>
           </>
-        )}
-      </h1>
-      <p className="page-intro">
-        {vi ? "JollyD App – Developer · Ngày cập nhật: 22/11/2026" : "JollyD App – Developer · Last updated: November 22, 2026"}
-      </p>
-      {content.map((section) => (
-        <section key={section.title}>
+        )
+      }
+      intro={
+        vi
+          ? "JollyD App – Developer · Ngày cập nhật: 22/11/2026"
+          : "JollyD App – Developer · Last updated: November 22, 2026"
+      }
+      tocLabel={vi ? "MỤC LỤC" : "ON THIS PAGE"}
+      tocItems={tocItems}
+    >
+      {content.map((section, idx) => (
+        <section
+          key={section.title}
+          id={`privacy-${idx + 1}`}
+          className="legal-section"
+        >
           <h2>{section.title}</h2>
           {section.paragraphs?.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -564,7 +584,7 @@ export default function Privacy() {
             </ul>
           )}
           {section.subsections?.map((subsection) => (
-            <div key={subsection.title}>
+            <div key={subsection.title} className="legal-subsection">
               <h3>{subsection.title}</h3>
               {subsection.paragraphs?.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -590,13 +610,13 @@ export default function Privacy() {
           ))}
         </section>
       ))}
-      <p>
+      <p className="legal-closing">
         <strong>
           {vi
             ? "Chúng tôi tôn trọng quyền riêng tư và cam kết minh bạch về cách dữ liệu được xử lý trong các ứng dụng của mình."
             : "We respect your privacy and are committed to being transparent about how data is handled in our applications."}
         </strong>
       </p>
-    </main>
+    </LegalLayout>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Sparkles, ShieldCheck, Smartphone, Layers3 } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/language";
+import { HeroPhone } from "@/components/hero-phone";
 
 export default function Home() {
   const { lang } = useLanguage();
@@ -11,124 +13,105 @@ export default function Home() {
     <main>
       <section className="hero shell">
         <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="pulse" />{" "}
-            {vi ? "NHÀ PHÁT TRIỂN ỨNG DỤNG ĐỘC LẬP" : "INDEPENDENT APP DEVELOPER STUDIO"}
+          <div className="editorial-kicker">
+            <span className="kicker-num">01</span>
+            <span className="kicker-rule" aria-hidden="true" />
+            <span>
+              {vi ? "NHÀ PHÁT TRIỂN ỨNG DỤNG ĐỘC LẬP" : "INDEPENDENT APP DEVELOPER STUDIO"}
+            </span>
           </div>
+
           <h1>
             {vi ? (
               <>
-                Công nghệ hữu ích.<br />
-                <span>Thiết kế có chủ đích.</span>
+                Công nghệ hữu ích.
+                <br />
+                <em>Thiết kế có chủ đích.</em>
               </>
             ) : (
               <>
-                Useful technology.<br />
-                <span>Thoughtfully made.</span>
+                Useful technology.
+                <br />
+                <em>Thoughtfully made.</em>
               </>
             )}
           </h1>
+
           <p className="hero-lead">
             {vi
               ? "JollyD App phát triển những ứng dụng di động trực quan, thiết thực, giúp việc học tập, cá nhân hóa thiết bị và các công việc hằng ngày trở nên đơn giản hơn."
               : "JollyD App builds focused, intuitive mobile apps that make learning, personalization, and everyday tasks feel simpler."}
           </p>
+
           <div className="hero-actions">
             <Link className="button button-primary" href="/apps">
-              {vi ? "Khám phá ứng dụng" : "Explore our apps"} <ArrowUpRight size={17} />
+              {vi ? "Khám phá ứng dụng" : "Explore our apps"}{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
             <Link className="button button-ghost" href="/about">
               {vi ? "Về JollyD App" : "Meet the studio"}
             </Link>
           </div>
+
           <div className="hero-proof">
             <span>
-              <ShieldCheck size={15} />
+              <ShieldCheck size={15} aria-hidden="true" />
               {vi ? "Lấy người dùng làm trọng tâm" : "User-first approach"}
             </span>
             <span>
-              <Sparkles size={15} />
+              <Sparkles size={15} aria-hidden="true" />
               {vi ? "Không ngừng cải tiến" : "Continuous improvement"}
             </span>
           </div>
-        </div>
-        <div className="hero-art">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="glass-card main-glass">
-            <div className="mini-top">
-              <span className="mini-dot" />
-              <span className="mini-dot" />
-              <span className="mini-dot" />
-            </div>
-            <div className="app-symbol">J.</div>
-            <div className="mock-title">
-              {vi ? "Học tập & cá nhân hóa." : "Learn & personalize."}
-            </div>
-            <div className="mock-line wide" />
-            <div className="mock-line" />
-            <div className="mock-progress">
-              <span />
-            </div>
-            <div className="mock-bottom">
-              <span>JollyD APP</span>
-              <b>02 / APPS</b>
-            </div>
-          </div>
-          <div className="float-chip chip-top">
-            <span className="chip-icon">
-              <Smartphone size={16} />
-            </span>
+
+          <div className="hero-colophon">
+            <span className="colophon-idx">02 / APPS</span>
+            <span className="colophon-sep" aria-hidden="true">·</span>
             <span>
-              <b>{vi ? "Ưu tiên di động" : "Mobile first"}</b>
-              <small>{vi ? "Thiết kế cho đời sống" : "Designed for real life"}</small>
-            </span>
-          </div>
-          <div className="float-chip chip-bottom">
-            <span className="chip-icon violet">
-              <Layers3 size={16} />
-            </span>
-            <span>
-              <b>{vi ? "Luôn phát triển" : "Built to evolve"}</b>
-              <small>{vi ? "Tốt hơn qua mỗi bản cập nhật" : "Better with every update"}</small>
+              {vi
+                ? "Thử tương tác Kuro 4K & Ôn Thi GPLX A1 bên cạnh"
+                : "Try Kuro 4K & Ôn Thi GPLX A1 live in the preview"}
             </span>
           </div>
         </div>
-        <div className="hero-index">
-          <span>01</span>
-          <i />
-          {vi ? "SẢN PHẨM SỐ CÓ GIÁ TRỊ" : "DIGITAL PRODUCTS WITH PURPOSE"}
+
+        <div className="hero-visual">
+          <HeroPhone />
         </div>
       </section>
 
       <section className="section shell">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">{vi ? "SẢN PHẨM TIÊU BIỂU" : "SELECTED PRODUCTS"}</div>
+            <div className="eyebrow">
+              <span className="eyebrow-idx">02</span>
+              {vi ? "SẢN PHẨM TIÊU BIỂU" : "SELECTED PRODUCTS"}
+            </div>
             <h2>
               {vi ? (
                 <>
-                  Công cụ nhỏ. <span>Giá trị thật.</span>
+                  Công cụ nhỏ. <em>Giá trị thật.</em>
                 </>
               ) : (
                 <>
-                  Small tools. <span>Real value.</span>
+                  Small tools. <em>Real value.</em>
                 </>
               )}
             </h2>
           </div>
           <Link className="text-link" href="/apps">
-            {vi ? "Xem tất cả ứng dụng" : "View all apps"} <ArrowUpRight size={16} />
+            {vi ? "Xem tất cả ứng dụng" : "View all apps"}{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
 
         <div className="app-grid">
-          <Link href="/apps" className="app-card">
+          <Link href="/apps#gplx-a1" className="app-card">
             <div className="app-card-top">
-              <div className="app-icon">A1</div>
+              <div className="app-monogram">A1</div>
               <span className="app-tag">{vi ? "Sản phẩm đầu tiên" : "First release"}</span>
             </div>
-            <div className="eyebrow">EDUCATION · ANDROID</div>
+            <div className="card-meta">01 · EDUCATION · ANDROID</div>
             <h3>Ôn Thi GPLX A1</h3>
             <p>
               {vi
@@ -136,16 +119,19 @@ export default function Home() {
                 : "A learning companion to review A1 motorcycle driving theory, practice questions, and track study progress."}
             </p>
             <div className="card-link">
-              {vi ? "Khám phá ứng dụng" : "Discover app"} <ArrowUpRight size={16} />
+              {vi ? "Khám phá ứng dụng" : "Discover app"}{" "}
+              <ArrowUpRight size={15} aria-hidden="true" />
             </div>
           </Link>
 
-          <Link href="/apps" className="app-card">
+          <Link href="/apps#kuro-4k" className="app-card">
             <div className="app-card-top">
-              <div className="app-icon kuro-icon">4K</div>
-              <span className="app-tag">{vi ? "Thử nghiệm kín" : "Closed Testing"}</span>
+              <div className="app-monogram is-accent">4K</div>
+              <span className="app-tag is-testing">
+                {vi ? "Thử nghiệm kín" : "Closed Testing"}
+              </span>
             </div>
-            <div className="eyebrow">PERSONALIZATION · ANDROID</div>
+            <div className="card-meta">02 · PERSONALIZATION · ANDROID</div>
             <h3>Kuro Anime Live Wallpapers 4K</h3>
             <p>
               {vi
@@ -153,7 +139,8 @@ export default function Home() {
                 : "4K static and live anime wallpapers with one-tap Home and Lock screen setup, smooth playback, and lightweight browsing."}
             </p>
             <div className="card-link">
-              {vi ? "Khám phá ứng dụng" : "Discover app"} <ArrowUpRight size={16} />
+              {vi ? "Khám phá ứng dụng" : "Discover app"}{" "}
+              <ArrowUpRight size={15} aria-hidden="true" />
             </div>
           </Link>
         </div>
@@ -161,15 +148,18 @@ export default function Home() {
 
       <section className="statement">
         <div className="shell statement-inner">
-          <div className="eyebrow">{vi ? "QUAN ĐIỂM CỦA CHÚNG TÔI" : "OUR POINT OF VIEW"}</div>
+          <div className="eyebrow eyebrow-center">
+            <span className="eyebrow-idx">03</span>
+            {vi ? "QUAN ĐIỂM CỦA CHÚNG TÔI" : "OUR POINT OF VIEW"}
+          </div>
           <h2>
             {vi ? (
               <>
-                Phần mềm tốt nên <span>rõ ràng, dễ dùng và hữu ích.</span>
+                Phần mềm tốt nên <em>rõ ràng, dễ dùng và hữu ích.</em>
               </>
             ) : (
               <>
-                Good software should feel <span>clear, calm, and useful.</span>
+                Good software should feel <em>clear, calm, and useful.</em>
               </>
             )}
           </h2>
@@ -179,14 +169,18 @@ export default function Home() {
               : "We believe the best digital experiences remove friction, respect people’s time, and keep getting better."}
           </p>
           <Link href="/about" className="text-link">
-            {vi ? "Tìm hiểu cách chúng tôi làm việc" : "More about our approach"} <ArrowUpRight size={16} />
+            {vi ? "Tìm hiểu cách chúng tôi làm việc" : "More about our approach"}{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>
 
       <section className="shell contact-strip">
         <div>
-          <div className="eyebrow">{vi ? "BẠN CẦN HỖ TRỢ?" : "HAVE A QUESTION?"}</div>
+          <div className="eyebrow">
+            <span className="eyebrow-idx">04</span>
+            {vi ? "BẠN CẦN HỖ TRỢ?" : "HAVE A QUESTION?"}
+          </div>
           <h2>{vi ? "JollyD App luôn sẵn sàng lắng nghe." : "We’re here to help."}</h2>
           <p>
             {vi
@@ -195,7 +189,8 @@ export default function Home() {
           </p>
         </div>
         <Link className="button button-primary" href="/support">
-          {vi ? "Liên hệ hỗ trợ" : "Contact support"} <ArrowUpRight size={17} />
+          {vi ? "Liên hệ hỗ trợ" : "Contact support"}{" "}
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </section>
     </main>
