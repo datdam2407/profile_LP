@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Check, Clock } from "lucide-react";
 import { useLanguage } from "@/components/language";
 import { SignCode, TrafficSignSvg } from "@/components/traffic-signs";
+import { SHOW_GPLX_A1 } from "@/lib/features";
 
 const SIGN_SPECIMENS: { code: SignCode; vi: string; en: string }[] = [
   { code: "P.104", vi: "Cấm xe mô tô", en: "No motorcycles" },
@@ -43,93 +44,95 @@ export default function Apps() {
 
       <div className="magazine-spreads">
         {/* Spread 01 — Ôn Thi GPLX A1 (Copy left, Visual right) */}
-        <article id="gplx-a1" className="app-spread">
-          <div className="spread-copy">
-            <div className="spread-head">
-              <span className="spread-num">01 / EDUCATION</span>
-              <span className="app-tag">Android · Education</span>
-            </div>
-
-            <div className="spread-title-row">
-              <div className="app-monogram">A1</div>
-              <div>
-                <div className="eyebrow-inline">{vi ? "HỌC TẬP" : "LEARNING"}</div>
-                <h2>Ôn Thi GPLX A1</h2>
+        {SHOW_GPLX_A1 && (
+          <article id="gplx-a1" className="app-spread">
+            <div className="spread-copy">
+              <div className="spread-head">
+                <span className="spread-num">01 / EDUCATION</span>
+                <span className="app-tag">Android · Education</span>
               </div>
-            </div>
 
-            <p className="spread-desc">
-              {vi
-                ? "Ứng dụng đồng hành giúp người học ôn tập lý thuyết thi giấy phép lái xe A1, luyện câu hỏi và theo dõi tiến độ học."
-                : "A learning companion for reviewing A1 motorcycle driving theory, practicing questions, and tracking study progress."}
-            </p>
+              <div className="spread-title-row">
+                <div className="app-monogram">A1</div>
+                <div>
+                  <div className="eyebrow-inline">{vi ? "HỌC TẬP" : "LEARNING"}</div>
+                  <h2>Ôn Thi GPLX A1</h2>
+                </div>
+              </div>
 
-            <ul className="feature-checklist">
-              {(vi
-                ? [
-                    "Ôn tập lý thuyết có hệ thống",
-                    "Luyện câu hỏi và theo dõi tiến độ",
-                    "Thiết kế cho các buổi học tập trung",
-                  ]
-                : [
-                    "Structured theory review",
-                    "Practice questions and learning progress",
-                    "Designed for focused study sessions",
-                  ]
-              ).map((item) => (
-                <li key={item}>
-                  <Check size={15} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              <p className="spread-desc">
+                {vi
+                  ? "Ứng dụng đồng hành giúp người học ôn tập lý thuyết thi giấy phép lái xe A1, luyện câu hỏi và theo dõi tiến độ học."
+                  : "A learning companion for reviewing A1 motorcycle driving theory, practicing questions, and tracking study progress."}
+              </p>
 
-            <div className="release-status">
-              <Clock size={14} aria-hidden="true" />
-              <span>
-                {vi ? "Liên kết Google Play sẽ được cập nhật" : "Google Play link coming soon"}
-              </span>
-            </div>
-          </div>
+              <ul className="feature-checklist">
+                {(vi
+                  ? [
+                      "Ôn tập lý thuyết có hệ thống",
+                      "Luyện câu hỏi và theo dõi tiến độ",
+                      "Thiết kế cho các buổi học tập trung",
+                    ]
+                  : [
+                      "Structured theory review",
+                      "Practice questions and learning progress",
+                      "Designed for focused study sessions",
+                    ]
+                ).map((item) => (
+                  <li key={item}>
+                    <Check size={15} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-          <div className="spread-visual">
-            <div className="specimen-frame">
-              <div className="specimen-head">
-                <span className="specimen-code">QCVN 41:2019 · A1</span>
-                <span className="specimen-badge">
-                  {vi ? "Bộ biển báo mẫu" : "Road sign study set"}
+              <div className="release-status">
+                <Clock size={14} aria-hidden="true" />
+                <span>
+                  {vi ? "Liên kết Google Play sẽ được cập nhật" : "Google Play link coming soon"}
                 </span>
               </div>
+            </div>
 
-              <div className="specimen-signs">
-                {SIGN_SPECIMENS.map((sign) => (
-                  <div key={sign.code} className="specimen-sign-tile">
-                    <TrafficSignSvg code={sign.code} size={72} />
-                    <span className="specimen-sign-code">{sign.code}</span>
-                    <span className="specimen-sign-name">{vi ? sign.vi : sign.en}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="spread-visual">
+              <div className="specimen-frame">
+                <div className="specimen-head">
+                  <span className="specimen-code">QCVN 41:2019 · A1</span>
+                  <span className="specimen-badge">
+                    {vi ? "Bộ biển báo mẫu" : "Road sign study set"}
+                  </span>
+                </div>
 
-              <div className="specimen-caption">
-                <strong>
-                  {vi ? "Tập trung vào kiến thức trọng tâm" : "Built for focused study sessions"}
-                </strong>
-                <p>
-                  {vi
-                    ? "Ôn luyện hệ thống biển báo Việt Nam, giải thích ngắn gọn và theo dõi tiến độ từng buổi học."
-                    : "Review Vietnamese traffic signs with concise rule explanations and clear progress tracking."}
-                </p>
+                <div className="specimen-signs">
+                  {SIGN_SPECIMENS.map((sign) => (
+                    <div key={sign.code} className="specimen-sign-tile">
+                      <TrafficSignSvg code={sign.code} size={72} />
+                      <span className="specimen-sign-code">{sign.code}</span>
+                      <span className="specimen-sign-name">{vi ? sign.vi : sign.en}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="specimen-caption">
+                  <strong>
+                    {vi ? "Tập trung vào kiến thức trọng tâm" : "Built for focused study sessions"}
+                  </strong>
+                  <p>
+                    {vi
+                      ? "Ôn luyện hệ thống biển báo Việt Nam, giải thích ngắn gọn và theo dõi tiến độ từng buổi học."
+                      : "Review Vietnamese traffic signs with concise rule explanations and clear progress tracking."}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        )}
 
-        {/* Spread 02 — Kuro Anime Live Wallpapers 4K (Alternating: Visual left, Copy right) */}
-        <article id="kuro-4k" className="app-spread is-reversed">
+        {/* Kuro Anime Live Wallpapers 4K */}
+        <article id="kuro-4k" className={`app-spread${SHOW_GPLX_A1 ? " is-reversed" : ""}`}>
           <div className="spread-copy">
             <div className="spread-head">
-              <span className="spread-num">02 / PERSONALIZATION</span>
+              <span className="spread-num">{SHOW_GPLX_A1 ? "02" : "01"} / PERSONALIZATION</span>
               <span className="app-tag is-testing">Android · Closed Testing</span>
             </div>
 

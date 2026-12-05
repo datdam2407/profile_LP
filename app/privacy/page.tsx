@@ -3,6 +3,15 @@
 import { useMemo } from "react";
 import { useLanguage } from "@/components/language";
 import { LegalLayout } from "@/components/legal-layout";
+import { SHOW_GPLX_A1 } from "@/lib/features";
+
+const APP_LIST_VI = SHOW_GPLX_A1
+  ? "Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1"
+  : "Kuro Anime Live Wallpapers 4K";
+
+const APP_LIST_EN = SHOW_GPLX_A1
+  ? "Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1"
+  : "Kuro Anime Live Wallpapers 4K";
 
 type PrivacySubsection = {
   title: string;
@@ -24,10 +33,10 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "1. Giới thiệu",
       paragraphs: [
-        "Chào mừng bạn đến với các ứng dụng được phát triển và phát hành bởi JollyD App, bao gồm Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1.",
+        `Chào mừng bạn đến với các ứng dụng được phát triển và phát hành bởi JollyD App, bao gồm ${APP_LIST_VI}.`,
         "Chúng tôi phát triển các ứng dụng di động nhằm hỗ trợ cá nhân hóa thiết bị, học tập, tra cứu thông tin, nâng cao kiến thức và phục vụ những nhu cầu thiết thực trong cuộc sống hằng ngày.",
         "Chính sách quyền riêng tư này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ thông tin khi bạn sử dụng các ứng dụng do JollyD App phát triển (liên hệ hỗ trợ: damtiendat24072000@gmail.com).",
-        "Chính sách áp dụng cho tất cả các ứng dụng thuộc JollyD App có liên kết hoặc dẫn chiếu đến trang này, bao gồm Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1. Tùy theo chức năng và công nghệ được tích hợp, mỗi ứng dụng có thể có những hoạt động xử lý dữ liệu khác nhau."
+        `Chính sách áp dụng cho tất cả các ứng dụng thuộc JollyD App có liên kết hoặc dẫn chiếu đến trang này, bao gồm ${APP_LIST_VI}. Tùy theo chức năng và công nghệ được tích hợp, mỗi ứng dụng có thể có những hoạt động xử lý dữ liệu khác nhau.`
       ]
     },
     {
@@ -237,10 +246,10 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "1. Introduction",
       paragraphs: [
-        "Welcome to the applications developed and published by JollyD App, including Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1.",
+        `Welcome to the applications developed and published by JollyD App, including ${APP_LIST_EN}.`,
         "We develop mobile applications for device personalization, learning, information lookup, knowledge building, and practical everyday needs.",
         "This Privacy Policy explains how we collect, use, store, share, and protect information when you use applications developed by JollyD App (contact: damtiendat24072000@gmail.com).",
-        "This policy applies to all JollyD App applications that link to or reference it, including Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1. Each application may process data differently depending on its features and integrated technologies."
+        `This policy applies to all JollyD App applications that link to or reference it, including ${APP_LIST_EN}. Each application may process data differently depending on its features and integrated technologies.`
       ]
     },
     {

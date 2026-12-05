@@ -1538,6 +1538,14 @@ h2 em {
   gap: 22px;
 }
 
+.app-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-grid.is-single .app-card p {
+  max-width: 64ch;
+}
+
 .app-card {
   display: flex;
   flex-direction: column;

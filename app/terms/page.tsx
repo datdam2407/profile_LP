@@ -3,6 +3,15 @@
 import { useMemo } from "react";
 import { useLanguage } from "@/components/language";
 import { LegalLayout } from "@/components/legal-layout";
+import { SHOW_GPLX_A1 } from "@/lib/features";
+
+const APP_LIST_VI = SHOW_GPLX_A1
+  ? "Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1"
+  : "Kuro Anime Live Wallpapers 4K";
+
+const APP_LIST_EN = SHOW_GPLX_A1
+  ? "Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1"
+  : "Kuro Anime Live Wallpapers 4K";
 
 export default function Terms() {
   const { lang } = useLanguage();
@@ -14,7 +23,7 @@ export default function Terms() {
         ? [
             [
               "1. Thỏa thuận",
-              "Điều khoản này điều chỉnh việc sử dụng các ứng dụng di động do JollyD App phát triển và phát hành, bao gồm Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1. Khi tải xuống hoặc sử dụng ứng dụng, bạn đồng ý với các điều khoản này.",
+              `Điều khoản này điều chỉnh việc sử dụng các ứng dụng di động do JollyD App phát triển và phát hành, bao gồm ${APP_LIST_VI}. Khi tải xuống hoặc sử dụng ứng dụng, bạn đồng ý với các điều khoản này.`,
             ],
             [
               "2. Sử dụng ứng dụng",
@@ -44,7 +53,7 @@ export default function Terms() {
         : [
             [
               "1. Agreement",
-              "These terms govern your use of mobile applications developed and published by JollyD App, including Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1. By downloading or using our apps, you agree to these terms.",
+              `These terms govern your use of mobile applications developed and published by JollyD App, including ${APP_LIST_EN}. By downloading or using our apps, you agree to these terms.`,
             ],
             [
               "2. Use of the app",

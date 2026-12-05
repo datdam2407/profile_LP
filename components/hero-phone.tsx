@@ -22,6 +22,7 @@ import {
 import { useLanguage } from "./language";
 import { WALLPAPERS, WallpaperId, WallpaperStage } from "./anime-wallpapers";
 import { SignCode, TrafficSignSvg } from "./traffic-signs";
+import { SHOW_GPLX_A1 } from "@/lib/features";
 
 type DemoApp = "kuro" | "gplx";
 type ScreenMode = "lock" | "home";
@@ -136,6 +137,8 @@ export function HeroPhone() {
   const [questionIndex, setQuestionIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, "A" | "B" | "C">>({});
 
+  const visibleApp: DemoApp = SHOW_GPLX_A1 ? activeApp : "kuro";
+
   const currentWallpaper =
     WALLPAPERS.find((w) => w.id === wallpaperId) ?? WALLPAPERS[0];
   const currentQuestion = QUIZ_QUESTIONS[questionIndex];
@@ -160,38 +163,40 @@ export function HeroPhone() {
   return (
     <div className="hero-showcase" aria-label={vi ? "Bản xem thử tương tác ứng dụng" : "Interactive app preview"}>
       {/* App Switcher Segmented Bar */}
-      <div className="showcase-tabs" role="tablist" aria-label={vi ? "Chọn ứng dụng xem thử" : "Select app demo"}>
-        <button
-          type="button"
-          role="tab"
-          id="tab-kuro"
-          aria-selected={activeApp === "kuro"}
-          aria-controls="panel-kuro"
-          className={`showcase-tab ${activeApp === "kuro" ? "is-active" : ""}`}
-          onClick={() => setActiveApp("kuro")}
-        >
-          <span className="tab-index">01</span>
-          <span className="tab-text">Kuro 4K</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="tab-gplx"
-          aria-selected={activeApp === "gplx"}
-          aria-controls="panel-gplx"
-          className={`showcase-tab ${activeApp === "gplx" ? "is-active" : ""}`}
-          onClick={() => setActiveApp("gplx")}
-        >
-          <span className="tab-index">02</span>
-          <span className="tab-text">GPLX A1</span>
-        </button>
-      </div>
+      {SHOW_GPLX_A1 && (
+        <div className="showcase-tabs" role="tablist" aria-label={vi ? "Chọn ứng dụng xem thử" : "Select app demo"}>
+          <button
+            type="button"
+            role="tab"
+            id="tab-kuro"
+            aria-selected={visibleApp === "kuro"}
+            aria-controls="panel-kuro"
+            className={`showcase-tab ${visibleApp === "kuro" ? "is-active" : ""}`}
+            onClick={() => setActiveApp("kuro")}
+          >
+            <span className="tab-index">01</span>
+            <span className="tab-text">Kuro 4K</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-gplx"
+            aria-selected={visibleApp === "gplx"}
+            aria-controls="panel-gplx"
+            className={`showcase-tab ${visibleApp === "gplx" ? "is-active" : ""}`}
+            onClick={() => setActiveApp("gplx")}
+          >
+            <span className="tab-index">02</span>
+            <span className="tab-text">GPLX A1</span>
+          </button>
+        </div>
+      )}
 
       {/* Android Hardware Frame */}
       <div className="android-shell">
         <div className="android-bezel">
           {/* Status bar & punch-hole camera */}
-          <div className={`android-statusbar ${activeApp === "gplx" ? "is-light-ui" : ""}`}>
+          <div className={`android-statusbar ${visibleApp === "gplx" ? "is-light-ui" : ""}`}>
             <span className="status-time">21:46</span>
             <span className="status-camera" aria-hidden="true" />
             <span className="status-icons" aria-hidden="true">
@@ -201,11 +206,11 @@ export function HeroPhone() {
           </div>
 
           {/* Screen Content */}
-          {activeApp === "kuro" ? (
+          {visibleApp === "kuro" ? (
             <div
               id="panel-kuro"
-              role="tabpanel"
-              aria-labelledby="tab-kuro"
+              role={SHOW_GPLX_A1 ? "tabpanel" : undefined}
+              aria-labelledby={SHOW_GPLX_A1 ? "tab-kuro" : undefined}
               className="android-screen kuro-screen"
             >
               <WallpaperStage activeId={wallpaperId} motionEnabled={motionEnabled} />
@@ -413,7 +418,7 @@ export function HeroPhone() {
       </div>
 
       {/* Contextual Control Deck underneath Android Phone */}
-      {activeApp === "kuro" ? (
+      {visibleApp === "kuro" ? (
         <div className="phone-deck">
           <div className="deck-row" role="group" aria-label={vi ? "Chọn hình nền 4K" : "Choose 4K wallpaper"}>
             {WALLPAPERS.map((wp) => (

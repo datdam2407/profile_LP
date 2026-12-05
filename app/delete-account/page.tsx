@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useLanguage } from "@/components/language";
 import { LegalLayout } from "@/components/legal-layout";
+import { SHOW_GPLX_A1 } from "@/lib/features";
 
 export default function DeleteAccount() {
   const { lang } = useLanguage();
@@ -60,9 +61,13 @@ export default function DeleteAccount() {
     >
       <section id="delete-overview" className="legal-section">
         <div className="notice">
-          {vi
-            ? "Hiện tại, các ứng dụng đang phát hành của JollyD App gồm Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1 không yêu cầu người dùng đăng ký tài khoản hoặc đăng nhập. Dữ liệu lưu cục bộ trên thiết bị (như tùy chọn, bộ nhớ đệm hình nền hoặc tiến độ ôn tập) có thể được xóa ngay lập tức bằng cách xóa dữ liệu ứng dụng trong Cài đặt Android hoặc gỡ cài đặt ứng dụng."
-            : "Currently, JollyD App applications—including Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1—do not require user registration or account sign-in. Any locally stored data (such as app preferences, cached wallpapers, or study progress) can be deleted immediately by clearing app storage in Android Settings or uninstalling the app."}
+          {SHOW_GPLX_A1
+            ? vi
+              ? "Hiện tại, các ứng dụng đang phát hành của JollyD App gồm Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1 không yêu cầu người dùng đăng ký tài khoản hoặc đăng nhập. Dữ liệu lưu cục bộ trên thiết bị (như tùy chọn, bộ nhớ đệm hình nền hoặc tiến độ ôn tập) có thể được xóa ngay lập tức bằng cách xóa dữ liệu ứng dụng trong Cài đặt Android hoặc gỡ cài đặt ứng dụng."
+              : "Currently, JollyD App applications—including Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1—do not require user registration or account sign-in. Any locally stored data (such as app preferences, cached wallpapers, or study progress) can be deleted immediately by clearing app storage in Android Settings or uninstalling the app."
+            : vi
+              ? "Hiện tại, các ứng dụng đang phát hành của JollyD App gồm Kuro Anime Live Wallpapers 4K không yêu cầu người dùng đăng ký tài khoản hoặc đăng nhập. Dữ liệu lưu cục bộ trên thiết bị (như tùy chọn, mục yêu thích hoặc bộ nhớ đệm hình nền) có thể được xóa ngay lập tức bằng cách xóa dữ liệu ứng dụng trong Cài đặt Android hoặc gỡ cài đặt ứng dụng."
+              : "Currently, JollyD App applications—including Kuro Anime Live Wallpapers 4K—do not require user registration or account sign-in. Any locally stored data (such as app preferences, favorites, or cached wallpapers) can be deleted immediately by clearing app storage in Android Settings or uninstalling the app."}
         </div>
       </section>
 
@@ -93,9 +98,13 @@ export default function DeleteAccount() {
       <section id="delete-what" className="legal-section">
         <h2>{vi ? "Dữ liệu nào sẽ bị xóa?" : "What will be deleted?"}</h2>
         <p>
-          {vi
-            ? "Đối với các ứng dụng hỗ trợ tài khoản (nếu được phát hành trong tương lai), toàn bộ thông tin hồ sơ tài khoản, địa chỉ email, tùy chọn đồng bộ và dữ liệu người dùng lưu trữ trên hệ thống của chúng tôi sẽ bị xóa vĩnh viễn. Với dữ liệu lưu cục bộ trên máy trong Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1, người dùng tự xóa trực tiếp bằng cách gỡ cài đặt hoặc xóa dữ liệu ứng dụng trên thiết bị."
-            : "For any account-enabled application (if offered in the future), your account profile, email address, synced preferences, and any associated personal data stored on our systems will be permanently deleted. For locally stored data in Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1, all local data is removed directly when you clear app data or uninstall the app from your device."}
+          {SHOW_GPLX_A1
+            ? vi
+              ? "Đối với các ứng dụng hỗ trợ tài khoản (nếu được phát hành trong tương lai), toàn bộ thông tin hồ sơ tài khoản, địa chỉ email, tùy chọn đồng bộ và dữ liệu người dùng lưu trữ trên hệ thống của chúng tôi sẽ bị xóa vĩnh viễn. Với dữ liệu lưu cục bộ trên máy trong Kuro Anime Live Wallpapers 4K và Ôn Thi GPLX A1, người dùng tự xóa trực tiếp bằng cách gỡ cài đặt hoặc xóa dữ liệu ứng dụng trên thiết bị."
+              : "For any account-enabled application (if offered in the future), your account profile, email address, synced preferences, and any associated personal data stored on our systems will be permanently deleted. For locally stored data in Kuro Anime Live Wallpapers 4K and Ôn Thi GPLX A1, all local data is removed directly when you clear app data or uninstall the app from your device."
+            : vi
+              ? "Đối với các ứng dụng hỗ trợ tài khoản (nếu được phát hành trong tương lai), toàn bộ thông tin hồ sơ tài khoản, địa chỉ email, tùy chọn đồng bộ và dữ liệu người dùng lưu trữ trên hệ thống của chúng tôi sẽ bị xóa vĩnh viễn. Với dữ liệu lưu cục bộ trên máy trong Kuro Anime Live Wallpapers 4K, người dùng tự xóa trực tiếp bằng cách gỡ cài đặt hoặc xóa dữ liệu ứng dụng trên thiết bị."
+              : "For any account-enabled application (if offered in the future), your account profile, email address, synced preferences, and any associated personal data stored on our systems will be permanently deleted. For locally stored data in Kuro Anime Live Wallpapers 4K, all local data is removed directly when you clear app data or uninstall the app from your device."}
         </p>
       </section>
 

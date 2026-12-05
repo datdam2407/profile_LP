@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, ShieldCheck, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/language";
 import { HeroPhone } from "@/components/hero-phone";
+import { SHOW_GPLX_A1 } from "@/lib/features";
 
 export default function Home() {
   const { lang } = useLanguage();
@@ -65,12 +66,16 @@ export default function Home() {
           </div>
 
           <div className="hero-colophon">
-            <span className="colophon-idx">02 / APPS</span>
+            <span className="colophon-idx">{SHOW_GPLX_A1 ? "02 / APPS" : "01 / APP"}</span>
             <span className="colophon-sep" aria-hidden="true">·</span>
             <span>
-              {vi
-                ? "Thử tương tác Kuro 4K & Ôn Thi GPLX A1 bên cạnh"
-                : "Try Kuro 4K & Ôn Thi GPLX A1 live in the preview"}
+              {SHOW_GPLX_A1
+                ? vi
+                  ? "Thử tương tác Kuro 4K & Ôn Thi GPLX A1 bên cạnh"
+                  : "Try Kuro 4K & Ôn Thi GPLX A1 live in the preview"
+                : vi
+                  ? "Thử tương tác Kuro Anime 4K trực tiếp bên cạnh"
+                  : "Try Kuro Anime 4K live in the preview"}
             </span>
           </div>
         </div>
@@ -105,24 +110,26 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="app-grid">
-          <Link href="/apps#gplx-a1" className="app-card">
-            <div className="app-card-top">
-              <div className="app-monogram">A1</div>
-              <span className="app-tag">{vi ? "Sản phẩm đầu tiên" : "First release"}</span>
-            </div>
-            <div className="card-meta">01 · EDUCATION · ANDROID</div>
-            <h3>Ôn Thi GPLX A1</h3>
-            <p>
-              {vi
-                ? "Ứng dụng hỗ trợ học và ôn luyện lý thuyết thi giấy phép lái xe A1, luyện tập câu hỏi và theo dõi tiến độ học tập."
-                : "A learning companion to review A1 motorcycle driving theory, practice questions, and track study progress."}
-            </p>
-            <div className="card-link">
-              {vi ? "Khám phá ứng dụng" : "Discover app"}{" "}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </div>
-          </Link>
+        <div className={`app-grid${SHOW_GPLX_A1 ? "" : " is-single"}`}>
+          {SHOW_GPLX_A1 && (
+            <Link href="/apps#gplx-a1" className="app-card">
+              <div className="app-card-top">
+                <div className="app-monogram">A1</div>
+                <span className="app-tag">{vi ? "Sản phẩm đầu tiên" : "First release"}</span>
+              </div>
+              <div className="card-meta">01 · EDUCATION · ANDROID</div>
+              <h3>Ôn Thi GPLX A1</h3>
+              <p>
+                {vi
+                  ? "Ứng dụng hỗ trợ học và ôn luyện lý thuyết thi giấy phép lái xe A1, luyện tập câu hỏi và theo dõi tiến độ học tập."
+                  : "A learning companion to review A1 motorcycle driving theory, practice questions, and track study progress."}
+              </p>
+              <div className="card-link">
+                {vi ? "Khám phá ứng dụng" : "Discover app"}{" "}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </div>
+            </Link>
+          )}
 
           <Link href="/apps#kuro-4k" className="app-card">
             <div className="app-card-top">
@@ -131,7 +138,9 @@ export default function Home() {
                 {vi ? "Thử nghiệm kín" : "Closed Testing"}
               </span>
             </div>
-            <div className="card-meta">02 · PERSONALIZATION · ANDROID</div>
+            <div className="card-meta">
+              {SHOW_GPLX_A1 ? "02" : "01"} · PERSONALIZATION · ANDROID
+            </div>
             <h3>Kuro Anime Live Wallpapers 4K</h3>
             <p>
               {vi
