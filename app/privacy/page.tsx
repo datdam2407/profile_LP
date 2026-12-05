@@ -52,28 +52,13 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
         {
           title: "2.2. Dữ liệu sử dụng ứng dụng",
           paragraphs: [
-            "Tùy chức năng, ứng dụng có thể lưu hoặc xử lý:"
-          ],
-          bullets: [
-            "Lịch sử và tiến độ sử dụng.",
-            "Kết quả học tập, bài kiểm tra hoặc hoạt động.",
-            "Tùy chọn và cài đặt của người dùng.",
-            "Nội dung đã đánh dấu, lưu hoặc tương tác.",
-            "Thông tin về thời điểm và tần suất sử dụng ứng dụng."
+            "Các mục yêu thích đã đánh dấu, từ khóa tìm kiếm gần đây và tùy chọn của bạn (chẳng hạn như chỉ tải xuống qua Wi-Fi) được lưu trữ cục bộ trên thiết bị bằng Android Room và DataStore. Để hiểu lưu lượng truy cập tổng thể của ứng dụng, cải thiện việc tuyển chọn hình nền và nhịp độ hiển thị quảng cáo, chúng tôi cũng sử dụng Google Analytics for Firebase để thu thập các sự kiện sử dụng tổng hợp, không định danh trực tiếp (pseudonymous) như lượt xem màn hình, lựa chọn tab, lượt xem/áp dụng hình nền, kết quả quyết định hiển thị quảng cáo và số lượng kết quả tìm kiếm đã ẩn danh. Chúng tôi KHÔNG BAO GIỜ gửi từ khóa tìm kiếm gốc, địa chỉ email hoặc danh tính cá nhân của bạn tới hệ thống phân tích."
           ]
         },
         {
           title: "2.3. Dữ liệu thiết bị và dữ liệu kỹ thuật",
           paragraphs: [
-            "Một số dịch vụ hoặc SDK được tích hợp trong ứng dụng có thể thu thập:"
-          ],
-          bullets: [
-            "Địa chỉ IP.",
-            "Loại thiết bị và phiên bản hệ điều hành.",
-            "Phiên bản ứng dụng.",
-            "Mã nhận dạng thiết bị hoặc mã nhận dạng quảng cáo.",
-            "Thông tin tương tác với ứng dụng.",
-            "Dữ liệu chẩn đoán, báo lỗi và hiệu suất."
+            "Khi bạn duyệt hình nền, nhận bản cập nhật cấu hình từ xa hoặc xem quảng cáo, Google AdMob, Google User Messaging Platform (UMP), Google Analytics for Firebase, Firebase Remote Config và các mạng phân phối nội dung (CDN) HTTPS của chúng tôi có thể nhận một số thông tin kỹ thuật giới hạn bao gồm mẫu thiết bị, phiên bản hệ điều hành Android, ngôn ngữ, độ phân giải màn hình, phiên bản ứng dụng, mã định danh phiên bản ứng dụng / Firebase Installation (app-instance / Firebase Installation identifiers), quốc gia/khu vực gần đúng suy ra từ địa chỉ IP và mã nhận dạng quảng cáo có thể đặt lại theo lựa chọn đồng ý của bạn."
           ]
         },
         {
@@ -98,52 +83,43 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "3. Mục đích sử dụng dữ liệu",
       paragraphs: [
-        "Thông tin được xử lý nhằm phục vụ một hoặc nhiều mục đích sau:"
+        "Chúng tôi sử dụng lượng dữ liệu giới hạn nêu trên để:"
       ],
       bullets: [
-        "Cung cấp và duy trì các chức năng của ứng dụng.",
-        "Lưu tiến độ, lịch sử và tùy chọn của người dùng.",
-        "Cải thiện trải nghiệm và chất lượng ứng dụng.",
-        "Phát hiện, xử lý lỗi và nâng cao hiệu suất.",
-        "Hiển thị và đo lường quảng cáo nếu ứng dụng có tích hợp quảng cáo.",
-        "Phòng chống gian lận, lạm dụng và các hoạt động gây ảnh hưởng đến dịch vụ.",
-        "Tiếp nhận và phản hồi yêu cầu hỗ trợ.",
-        "Tuân thủ các nghĩa vụ pháp lý áp dụng."
-      ],
-      paragraphsAfter: [
-        "Chúng tôi không sử dụng thông tin cho những mục đích không phù hợp với nội dung đã thông báo và cơ sở xử lý dữ liệu tương ứng."
+        "Phân phối, lưu bộ nhớ đệm và hiển thị hình nền độ phân giải cao 4K, Live, 3D Spatial, Double và Matching phù hợp với màn hình thiết bị của bạn.",
+        "Đo lường lưu lượng ứng dụng tổng hợp, mức độ tương tác màn hình và hiệu năng tính năng thông qua Google Analytics for Firebase nhằm cải thiện độ ổn định, tốc độ tải và chất lượng tuyển chọn nội dung.",
+        "Quản lý từ xa các cờ tính năng không mang tính cá nhân (feature flags) và giới hạn tần suất quảng cáo thông qua Firebase Remote Config để giữ ứng dụng an toàn theo chính sách và phản hồi nhanh mà không cần cập nhật phiên bản ứng dụng.",
+        "Ghi nhớ mục yêu thích cục bộ, lịch sử tìm kiếm và cài đặt tải xuống/áp dụng hình nền trên thiết bị của bạn.",
+        "Xem xét và phản hồi email hỗ trợ, yêu cầu hình nền và các thắc mắc liên quan đến bản quyền/ghi nguồn tác giả.",
+        "Hiển thị quảng cáo phù hợp hoặc quảng cáo không cá nhân hóa theo lựa chọn đồng ý tại khu vực của bạn nhằm duy trì ứng dụng miễn phí."
       ]
     },
     {
       title: "4. Quảng cáo và dịch vụ của bên thứ ba",
       paragraphs: [
-        "Một số ứng dụng của JollyD App có thể tích hợp dịch vụ quảng cáo, phân tích và chẩn đoán lỗi của bên thứ ba, chẳng hạn như Google AdMob (Google Mobile Ads SDK) và Firebase (bao gồm Firebase Analytics và Firebase Crashlytics) hoặc các dịch vụ tương tự.",
-        "Các nhà cung cấp này có thể xử lý một số thông tin như:"
+        "Để hỗ trợ việc phát triển liên tục, băng thông máy chủ và theo dõi chất lượng ứng dụng, Kuro Anime Live Wallpapers 4K tích hợp các dịch vụ sau của Google:"
       ],
       bullets: [
-        "Địa chỉ IP.",
-        "Mã nhận dạng quảng cáo.",
-        "Thông tin thiết bị và phiên bản ứng dụng.",
-        "Dữ liệu tương tác với ứng dụng và quảng cáo.",
-        "Dữ liệu chẩn đoán, sự cố (crash logs) và phòng chống gian lận."
+        "Google AdMob: Hiển thị quảng cáo biểu ngữ (banner), quảng cáo tự nhiên (native), quảng cáo xen kẽ (interstitial) và quảng cáo có thưởng (rewarded). AdMob có thể sử dụng mã nhận dạng quảng cáo có thể đặt lại, vị trí gần đúng suy ra từ IP và tín hiệu tương tác quảng cáo để cung cấp quảng cáo cá nhân hóa hoặc không cá nhân hóa theo lựa chọn đồng ý của bạn.",
+        "Google User Messaging Platform (UMP): Quản lý các hộp thoại xin đồng ý quyền riêng tư theo GDPR/EEA/UK và các quy định khu vực áp dụng, đồng thời ghi nhận tùy chọn đồng ý quảng cáo của bạn (Google Consent Mode v2).",
+        "Google Analytics for Firebase: Thu thập các chỉ số sử dụng tổng hợp, không định danh trực tiếp (như lượt xem màn hình, lựa chọn tab, lượt xem/áp dụng hình nền và chẩn đoán nhịp độ quảng cáo; không bao giờ thu thập từ khóa tìm kiếm gốc hoặc thông tin định danh cá nhân) để đo lường lưu lượng và cải thiện hiệu năng ứng dụng.",
+        "Firebase Remote Config: Cung cấp các tham số cấu hình từ xa không mang tính cá nhân (chẳng hạn như bật/tắt tính năng và giới hạn thời gian chờ/tần suất quảng cáo) để điều chỉnh hoạt động của ứng dụng một cách an toàn qua mạng."
       ],
       paragraphsAfter: [
-        "Dữ liệu có thể được sử dụng để cung cấp quảng cáo, đo lường hiệu quả quảng cáo, phân tích mức độ ổn định, xử lý lỗi và bảo vệ dịch vụ.",
-        "Việc xử lý dữ liệu của các nhà cung cấp bên thứ ba tuân theo chính sách quyền riêng tư và lựa chọn quyền riêng tư tương ứng của họ.",
-        "Không phải tất cả ứng dụng của JollyD App đều sử dụng quảng cáo hoặc cùng một nhà cung cấp dịch vụ."
+        "Các dịch vụ Google và Firebase này xử lý dữ liệu theo Chính sách quyền riêng tư của Google (https://policies.google.com/privacy) và tài liệu Quyền riêng tư và bảo mật của Firebase (https://firebase.google.com/support/privacy)."
       ],
       links: [
         {
-          label: "Google Mobile Ads",
-          href: "https://developers.google.com/admob/android/privacy/play-data-disclosure"
+          label: "Chính sách quyền riêng tư của Google",
+          href: "https://policies.google.com/privacy?hl=vi"
         },
         {
           label: "Quyền riêng tư và bảo mật của Firebase",
           href: "https://firebase.google.com/support/privacy"
         },
         {
-          label: "Chính sách quyền riêng tư của Google",
-          href: "https://policies.google.com/privacy?hl=vi"
+          label: "Google Mobile Ads",
+          href: "https://developers.google.com/admob/android/privacy/play-data-disclosure"
         }
       ]
     },
@@ -158,16 +134,8 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "6. Lưu trữ và thời gian lưu giữ dữ liệu",
       paragraphs: [
-        "Tùy theo thiết kế của từng ứng dụng, dữ liệu có thể được lưu trữ theo một trong các hình thức:"
-      ],
-      bullets: [
-        "Trên thiết bị: Dữ liệu được lưu trong vùng dữ liệu riêng của ứng dụng.",
-        "Trên máy chủ: Dữ liệu được lưu trên hệ thống máy chủ hoặc nền tảng dịch vụ được sử dụng.",
-        "Thông qua bên thứ ba: Một số dữ liệu có thể được nhà cung cấp dịch vụ xử lý và lưu giữ theo chính sách riêng của họ."
-      ],
-      paragraphsAfter: [
-        "Thời gian lưu giữ phụ thuộc vào mục đích xử lý, chức năng ứng dụng, cài đặt của người dùng và nghĩa vụ pháp lý liên quan.",
-        "Khi dữ liệu không còn cần thiết cho mục đích xử lý và không có nghĩa vụ phải tiếp tục lưu giữ, dữ liệu sẽ được xóa hoặc xử lý theo quy định áp dụng."
+        "Mục yêu thích, cài đặt cục bộ, lịch sử tìm kiếm và bộ nhớ đệm ảnh/video tạm thời được lưu trữ cục bộ trên thiết bị của bạn bằng Android Room và DataStore. Bạn có thể xóa hình thu nhỏ đã lưu đệm và các tệp video hình nền động tạm thời bất cứ lúc nào thông qua Cài đặt → Xóa bộ nhớ đệm (Settings → Clear Cache), hoặc xóa toàn bộ dữ liệu cục bộ bằng cách xóa dữ liệu ứng dụng trong cài đặt thiết bị hay gỡ cài đặt ứng dụng.",
+        "Các email hỗ trợ gửi cho chúng tôi chỉ được lưu giữ trong khoảng thời gian cần thiết để xử lý yêu cầu của bạn hoặc tuân thủ nghĩa vụ pháp lý. Dữ liệu quảng cáo, sự đồng ý, phân tích và cấu hình từ xa được xử lý bởi Google AdMob, Google User Messaging Platform (UMP), Google Analytics for Firebase và Firebase Remote Config tuân theo lịch trình lưu giữ tiêu chuẩn của Google."
       ]
     },
     {
@@ -194,17 +162,9 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     },
     {
       title: "8. Chia sẻ và chuyển giao dữ liệu",
-      paragraphs: ["Chúng tôi không bán dữ liệu cá nhân của người dùng."],
-      bullets: [
-        "Nhà cung cấp dịch vụ quảng cáo.",
-        "Nhà cung cấp dịch vụ lưu trữ, máy chủ và cơ sở dữ liệu.",
-        "Nhà cung cấp dịch vụ phân tích, chẩn đoán và báo lỗi.",
-        "Các đơn vị hỗ trợ kỹ thuật hoặc vận hành ứng dụng.",
-        "Cơ quan có thẩm quyền khi có yêu cầu hợp pháp."
-      ],
-      paragraphsAfter: [
-        "Trong phạm vi cần thiết để cung cấp dịch vụ, dữ liệu có thể được chia sẻ hoặc xử lý bởi các bên nêu trên.",
-        "Các nhà cung cấp dịch vụ có thể đặt máy chủ tại Việt Nam hoặc quốc gia khác. Khi có hoạt động chuyển dữ liệu xuyên biên giới, việc xử lý sẽ được thực hiện theo quy định pháp luật hiện hành áp dụng."
+      paragraphs: [
+        "Chúng tôi không bán, cho thuê hoặc trao đổi thông tin cá nhân của bạn cho bên thứ ba. Dữ liệu kỹ thuật giới hạn, phân tích tổng hợp, cấu hình và quảng cáo chỉ được chia sẻ với Google AdMob, Google User Messaging Platform (UMP), Google Analytics for Firebase và Firebase Remote Config nhằm đúng mục đích quản lý sự đồng ý quảng cáo, hiển thị quảng cáo, đo lường mức độ sử dụng ứng dụng tổng hợp và phân phối cấu hình từ xa; đồng thời các yêu cầu HTTPS tiêu chuẩn được gửi tới mạng phân phối nội dung (CDN) bên ngoài để tải danh mục và tệp hình nền, hoặc khi pháp luật hiện hành yêu cầu.",
+        "Vì các nhà cung cấp hạ tầng quảng cáo, Firebase và CDN của chúng tôi hoạt động trên phạm vi toàn cầu, dữ liệu kỹ thuật có thể được xử lý trên các máy chủ đặt ngoài quốc gia cư trú của bạn dưới các biện pháp bảo vệ dữ liệu phù hợp."
       ]
     },
     {
@@ -305,28 +265,13 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
         {
           title: "2.2. App usage data",
           paragraphs: [
-            "Depending on the features, an application may store or process:"
-          ],
-          bullets: [
-            "Usage history and progress.",
-            "Learning results, test results, or activity.",
-            "Your preferences and settings.",
-            "Content you bookmark, save, or interact with.",
-            "Information about when and how often you use the application."
+            "Your bookmarked favorites, recent search terms, and preferences (such as Wi-Fi-only downloads) are stored locally on your device using Android Room and DataStore storage. To understand overall app traffic and improve wallpaper curation and ad pacing, we also use Google Analytics for Firebase to collect aggregated, pseudonymous usage events such as screen views, tab selections, wallpaper views/applies, ad decision outcomes, and anonymized search result counts. We NEVER send your raw search queries, email address, or personal identity to analytics."
           ]
         },
         {
           title: "2.3. Device and technical data",
           paragraphs: [
-            "Some services or SDKs integrated into an application may collect:"
-          ],
-          bullets: [
-            "IP address.",
-            "Device type and operating system version.",
-            "App version.",
-            "Device identifiers or advertising identifiers.",
-            "Information about interactions with the application.",
-            "Diagnostics, crash reports, and performance data."
+            "When you browse wallpapers, receive remote configuration updates, or view advertisements, Google AdMob, Google’s User Messaging Platform (UMP), Google Analytics for Firebase, Firebase Remote Config, and our HTTPS content delivery networks (CDNs) may receive limited technical details including device model, Android OS version, language, screen resolution, app version, app-instance / Firebase Installation identifiers, IP-derived approximate country/region, and resettable advertising identifiers in accordance with your consent choices."
           ]
         },
         {
@@ -351,52 +296,43 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "3. How we use data",
       paragraphs: [
-        "Information is processed for one or more of the following purposes:"
+        "We use the limited data described above to:"
       ],
       bullets: [
-        "Providing and maintaining app features.",
-        "Saving your progress, history, and preferences.",
-        "Improving the app experience and quality.",
-        "Detecting and fixing errors and improving performance.",
-        "Displaying and measuring ads if the application includes advertising.",
-        "Preventing fraud, abuse, and activities that may affect the service.",
-        "Receiving and responding to support requests.",
-        "Complying with applicable legal obligations."
-      ],
-      paragraphsAfter: [
-        "We do not use information for purposes that are inconsistent with the notices provided and the applicable legal basis for processing."
+        "Deliver, cache, and render high-resolution 4K, Live, 3D Spatial, Double, and Matching wallpapers tailored to your device screen.",
+        "Measure aggregated app traffic, screen engagement, and feature performance via Google Analytics for Firebase so we can improve stability, loading speed, and content curation.",
+        "Remotely manage non-personal feature flags and ad frequency limits via Firebase Remote Config to keep the app policy-safe and responsive without requiring an app update.",
+        "Remember your local favorites, search history, and download/installer settings on your device.",
+        "Review and respond to support emails, wallpaper requests, and copyright/attribution inquiries.",
+        "Display relevant or non-personalized advertisements in accordance with your regional consent preferences to keep the app free to use."
       ]
     },
     {
       title: "4. Advertising and third-party services",
       paragraphs: [
-        "Some JollyD App applications may integrate third-party advertising, analytics, and crash-reporting SDKs, such as Google AdMob (Google Mobile Ads SDK) and Firebase (including Firebase Analytics and Firebase Crashlytics), or similar services.",
-        "These providers may process information such as:"
+        "To support ongoing development, server bandwidth, and app quality monitoring, Kuro Anime Live Wallpapers 4K integrates the following Google services:"
       ],
       bullets: [
-        "IP address.",
-        "Advertising identifier.",
-        "Device information and app version.",
-        "Interactions with the app and ads.",
-        "Diagnostics, crash logs, and fraud-prevention data."
+        "Google AdMob: Serves banner, native, interstitial, and rewarded advertisements. AdMob may use resettable advertising identifiers, IP-derived approximate location, and ad interaction signals to deliver personalized or non-personalized ads in accordance with your consent choices.",
+        "Google User Messaging Platform (UMP): Manages GDPR/EEA/UK and applicable regional privacy consent prompts and records your ad consent preferences (Google Consent Mode v2).",
+        "Google Analytics for Firebase: Collects aggregated, pseudonymous usage metrics (such as screen views, tab selections, wallpaper views/applies, and ad pacing diagnostics; never raw search queries or personally identifiable information) to measure traffic and improve app performance.",
+        "Firebase Remote Config: Delivers non-personal remote configuration parameters (such as feature toggles and ad cooldown/frequency caps) to adjust app behavior safely over the air."
       ],
       paragraphsAfter: [
-        "This data may be used to serve ads, measure ad effectiveness, monitor app stability, fix crashes, analyze usage, and protect the services.",
-        "Third-party providers process data under their own privacy policies and privacy controls.",
-        "Not all JollyD App applications use advertising or the same service providers."
+        "These Google and Firebase services process data under Google’s Privacy Policy (https://policies.google.com/privacy) and Firebase Privacy and Security documentation (https://firebase.google.com/support/privacy)."
       ],
       links: [
         {
-          label: "Google Mobile Ads",
-          href: "https://developers.google.com/admob/android/privacy/play-data-disclosure"
+          label: "Google Privacy Policy",
+          href: "https://policies.google.com/privacy"
         },
         {
           label: "Firebase Privacy and Security",
           href: "https://firebase.google.com/support/privacy"
         },
         {
-          label: "Google Privacy Policy",
-          href: "https://policies.google.com/privacy?hl=en"
+          label: "Google Mobile Ads",
+          href: "https://developers.google.com/admob/android/privacy/play-data-disclosure"
         }
       ]
     },
@@ -411,16 +347,8 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "6. Data storage and retention",
       paragraphs: [
-        "Depending on the design of each application, data may be stored in one of the following ways:"
-      ],
-      bullets: [
-        "On your device: Data is stored in the application’s private storage area.",
-        "On a server: Data is stored on a server system or service platform in use.",
-        "By a third party: Some data may be processed and retained by a service provider under its own policies."
-      ],
-      paragraphsAfter: [
-        "Retention periods depend on the purpose of processing, app features, your settings, and relevant legal obligations.",
-        "When data is no longer needed for its processing purpose and there is no obligation to retain it, it will be deleted or handled as required by applicable rules."
+        "Favorites, local settings, search history, and temporary image/video caches are stored locally on your device using Android Room and DataStore storage. You can remove cached thumbnails and temporary live video files at any time via Settings → Clear Cache, or erase all local app data by clearing app storage or uninstalling the application.",
+        "Support emails sent to us are retained only as long as needed to address your request or comply with legal obligations. Advertising, consent, analytics, and remote configuration data processed by Google AdMob, Google’s User Messaging Platform (UMP), Google Analytics for Firebase, and Firebase Remote Config follows Google’s standard retention schedules."
       ]
     },
     {
@@ -448,18 +376,8 @@ const sections: Record<"vi" | "en", PrivacySection[]> = {
     {
       title: "8. Data sharing and transfers",
       paragraphs: [
-        "We do not sell users’ personal data.",
-        "To the extent necessary to provide our services, data may be shared with or processed by:"
-      ],
-      bullets: [
-        "Advertising service providers.",
-        "Hosting, server, and database providers.",
-        "Analytics, diagnostics, and crash-reporting providers.",
-        "Technical support or app operations providers.",
-        "Competent authorities when legally required."
-      ],
-      paragraphsAfter: [
-        "Service providers may host servers in Vietnam or other countries. Where data is transferred across borders, processing will be carried out in accordance with applicable current laws."
+        "We do not sell, rent, or trade your personal information to third parties. Limited technical, aggregated analytics, configuration, and advertising data is shared only with Google AdMob, Google’s User Messaging Platform (UMP), Google Analytics for Firebase, and Firebase Remote Config strictly to manage ad consent, serve advertisements, measure aggregated app usage, and deliver remote configuration, while standard HTTPS requests are sent to external content delivery networks (CDNs) to fetch wallpaper catalogs and media, or when required by applicable law.",
+        "Because our advertising, Firebase, and CDN infrastructure providers operate globally, technical data may be processed on servers located outside your country of residence under appropriate data protection safeguards."
       ]
     },
     {
@@ -560,8 +478,8 @@ export default function Privacy() {
       }
       intro={
         vi
-          ? "JollyD App – Developer · Ngày cập nhật: 22/11/2026"
-          : "JollyD App – Developer · Last updated: November 22, 2026"
+          ? "JollyD App – Developer · Ngày cập nhật: 05/12/2026"
+          : "JollyD App – Developer · Last updated: December 5, 2026"
       }
       tocLabel={vi ? "MỤC LỤC" : "ON THIS PAGE"}
       tocItems={tocItems}
